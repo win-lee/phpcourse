@@ -1438,6 +1438,88 @@ Essen:
     </div>
   </section>
 
+  <!-- UE_09 Lieblingsfarbe (Cookie) -->
+  <section class="topic" id="ue9">
+    <button class="topic-btn" onclick="toggleTopic(this)">
+      <span class="topic-num">UE9</span>
+      UE_09: Lieblingsfarbe als Hintergrundfarbe (Cookie)
+      <span class="arrow">▼</span>
+    </button>
+    <div class="topic-body">
+      <p><strong>Übung (lieblingsfarbe.php):</strong> Eine Seite mit Farbwahl-Formular – die gewählte
+         Lieblingsfarbe soll als <strong>Hintergrundfarbe</strong> der Seite angezeigt werden und in einem
+         <strong>Cookie</strong> gespeichert bleiben. Öffne die Datei <code>lieblingsfarbe.php</code> und arbeite
+         <strong>nur im PHP-Bereich ganz oben</strong> in der Datei.</p>
+
+      <h3>🔍 Schritt für Schritt laut Angabe</h3>
+      <ul>
+        <li><strong>Schritt 1:</strong> Grundgerüst öffnen – vorhanden sind schon das Formular und die Definition der Variable <code>$farbe</code></li>
+        <li><strong>Schritt 2: Cookie setzen.</strong> Beim Absenden des Formulars wird dieselbe Seite neu geladen – dabei wird die gewählte Farbe in einem Cookie gespeichert, das nach kurzer Zeit abläuft (im Code: <code>time()+300</code> Sekunden)</li>
+        <li><strong>Schritt 3: Cookie auslesen.</strong> Beim Laden der Seite wird geprüft, ob das Cookie gesetzt ist. Ist <strong>kein Cookie</strong> vorhanden (erster Besuch), erscheint die Seite mit <strong>weißem Hintergrund</strong> – ist das Cookie da, mit der gewählten Hintergrundfarbe</li>
+      </ul>
+
+      <div class="merke"><b>Hinweise:</b> Es muss nur in dieser einen Datei gearbeitet werden. Teste, ob dein Cookie nach zwei Minuten abgelaufen ist.
+        Alle Zutaten stehen in <b>Lektion 13</b>: <code>if ($_POST)</code> für den Fall nach der Formulareingabe, <code>isset($_COOKIE["lieblingsfarbe"])</code> zum Prüfen und <code>setcookie("lieblingsfarbe", $farbe, time()+300)</code> zum Speichern.
+        Musterbeispiel (nur Schulnetz): <code>webserver.ferrarischule.at/beispiele/ue_lieblingsfarbe/lieblingsfarbe.php</code></div>
+      <button class="solution-btn" onclick="toggleSolution(this)">💡 Lösung anzeigen</button>
+      <div class="solution">
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> lieblingsfarbe.php – das Beispiel aus dem Unterricht</div>
+<pre><span class="kw">&lt;?php</span>
+
+<span class="cmt">#Fall1: Die Seite wird nach der Formulareingabe neu geladen:</span>
+<span class="cmt">#--&gt;farbwahl in POST soll als Hintergrundfarbe angezeigt werden und in Cookie gespeichert werden</span>
+<span class="kw">if</span> (<span class="var">$_POST</span>) {
+    <span class="var">$farbe</span> = <span class="var">$_POST</span>[<span class="str">"farbwahl"</span>];
+
+    <span class="fn">setcookie</span>(<span class="str">"lieblingsfarbe"</span>, <span class="var">$farbe</span>, <span class="fn">time</span>()+<span class="num">300</span>);
+}
+
+<span class="cmt">#Fall2: Seite wird OHNE vorherige Formulareingabe geladen, ein Cookie wurde bei einem</span>
+<span class="cmt">#früheren Besuch schon angelegt:</span>
+<span class="cmt">#--&gt;Die Farbe aus dem Cookie soll als Hintergrundfarbe angezeigt werden</span>
+
+<span class="kw">else if</span> (<span class="fn">isset</span>(<span class="var">$_COOKIE</span>[<span class="str">"lieblingsfarbe"</span>])) {
+    <span class="var">$farbe</span> = <span class="var">$_COOKIE</span>[<span class="str">"lieblingsfarbe"</span>];
+}
+
+<span class="cmt">#Fall3: Die Seite wird das erstel Mal geladen. Es hat davor noch keine Formulareingabe stattgefunden</span>
+<span class="cmt">#und es wurd noch kein Cookie angelegt:</span>
+<span class="cmt">#--&gt;Die Hintergrundfarbe soll weiß sein.</span>
+
+<span class="kw">else</span> {
+    <span class="var">$farbe</span>=<span class="str">"white"</span>;
+}
+
+<span class="kw">?&gt;</span>
+<span class="html-tag">&lt;!doctype html&gt;</span>
+<span class="html-tag">&lt;html&gt;</span>
+    <span class="html-tag">&lt;head&gt;</span>
+        <span class="html-tag">&lt;meta</span> charset=<span class="str">"utf-8"</span><span class="html-tag">&gt;</span>
+        <span class="html-tag">&lt;title&gt;</span>Lieblingsfarbe<span class="html-tag">&lt;/title&gt;</span>
+        <span class="html-tag">&lt;style&gt;</span>
+            body {
+                background-color: <span class="kw">&lt;?php</span> <span class="fn">echo</span> <span class="var">$farbe</span> <span class="kw">?&gt;</span> ;
+            }
+            h1 {
+                background-color: turquoise;
+                color: yellow;
+            }
+        <span class="html-tag">&lt;/style&gt;</span>
+    <span class="html-tag">&lt;/head&gt;</span>
+    <span class="html-tag">&lt;body&gt;</span>
+    <span class="html-tag">&lt;h1&gt;</span>Wähle deine Lieblingsfarbe<span class="html-tag">&lt;/h1&gt;</span>
+    <span class="html-tag">&lt;form</span> method=<span class="str">"POST"</span><span class="html-tag">&gt;</span>
+        <span class="html-tag">&lt;input</span> type=<span class="str">"color"</span> name=<span class="str">"farbwahl"</span><span class="html-tag">&gt;</span>
+        <span class="html-tag">&lt;br&gt;</span>
+        <span class="html-tag">&lt;input</span> type=<span class="str">"submit"</span><span class="html-tag">&gt;</span>
+    <span class="html-tag">&lt;/form&gt;</span>
+    <span class="html-tag">&lt;/body&gt;</span>
+<span class="html-tag">&lt;/html&gt;</span></pre>
+      </div></div>
+    </div>
+  </section>
+
   <!-- ============ QUIZ ============ -->
   <h2 class="section-title">🧠 Quiz: Bist du bereit?</h2>
   <p class="section-sub">24 Fragen zu den Lektionen 01–13. Beim Start kannst du wählen: alle Fragen – oder nur die neuen (passend zu den 🆕-markierten Themen). Überlege gut, du kannst jede Frage nur einmal beantworten!</p>
@@ -1682,9 +1764,9 @@ const questions = [
    Kapitel einmal aufgemacht wurde (localStorage, siehe toggleTopic).
    Neue Quiz-Fragen markierst du mit  neu: true  – sie erscheinen
    dann im Modus "Nur die neuen Fragen".
-   Aktuell neu: Lektion 13 Cookies ('thema13') und die UE Besuchszähler ('ue_besuchszaehler') – dazu noch Lektion 12 ('thema12') und UE_06 ('ue6').
+   Aktuell neu: Lektion 13 Cookies ('thema13'), UE Besuchszähler ('ue_besuchszaehler') und UE_09 Lieblingsfarbe ('ue9') – dazu noch Lektion 12 ('thema12') und UE_06 ('ue6').
    ================================================================ */
-const NEUE_THEMEN = ['thema13', 'ue_besuchszaehler', 'thema12', 'ue6'];
+const NEUE_THEMEN = ['thema13', 'ue_besuchszaehler', 'ue9', 'thema12', 'ue6'];
 
 let quizPool = questions;
 let current = 0;
