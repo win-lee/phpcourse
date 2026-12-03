@@ -221,7 +221,7 @@
     <h1>Hallo <span>PHP-Entwickler:in</span>! 👋</h1>
     <p>Hier lernst du Schritt für Schritt, wie du mit PHP dynamische Webseiten erstellst –
        von der ersten Ausgabe bis zur eigenen Schleife im HTML. Klicke auf ein Thema, um loszulegen!</p>
-    <span class="badge">💻 Die Nummern entsprechen unseren Unterrichtsdateien (01–12)</span>
+    <span class="badge">💻 Die Nummern entsprechen unseren Unterrichtsdateien (01–13)</span>
   </div>
 </header>
 
@@ -891,9 +891,91 @@ Essen:
     </div>
   </section>
 
+  <!-- ============ THEMA 13: 13_cookies ============ -->
+  <section class="topic" id="thema13">
+    <button class="topic-btn" onclick="toggleTopic(this)">
+      <span class="topic-num">13</span>
+      Cookies: setcookie, $_COOKIE &amp; löschen
+      <span class="arrow">▼</span>
+    </button>
+    <div class="topic-body">
+      <p><strong>Neu im Unterricht:</strong> Cookies! Ein Cookie ist eine kleine Information, die PHP im Browser der Besucherin / des Besuchers speichert – und die bei jedem weiteren Seitenaufruf automatisch mitgeschickt wird. Damit kann sich eine Seite an dich „erinnern“. Die drei Dateien liegen bei uns im Ordner <code>13_cookies</code>.</p>
+
+      <p><strong>Schritt 1 – ein Cookie setzen</strong> (<code>cookies_1.php</code>):</p>
+
+
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> 13_cookies/cookies_1.php</div>
+<pre><span class="kw">&lt;?php</span>
+<span class="cmt">// cookies_1.php</span>
+
+<span class="cmt">// Ein Cookie in PHP erzeugen ("setzen")</span>
+<span class="cmt">// setcookie benötigt 3 Informationen (Parameter)</span>
+<span class="cmt">// 1. Name des Cookies</span>
+<span class="cmt">// 2. Wert (Inhalt) des Cookies</span>
+<span class="cmt">// 3. Gültigkeit (wie lange existiert das Cookie): Zeit in Sekunden</span>
+<span class="fn">setcookie</span>(<span class="str">"username"</span>, <span class="str">"grinch3000"</span>, <span class="fn">time</span>()+<span class="num">20</span>);
+
+<span class="fn">echo</span> <span class="str">"Cookie username wurde erzeugt."</span>;
+
+<span class="kw">?&gt;</span></pre>
+      </div>
+
+      <p><strong>Schritt 2 – prüfen und auslesen</strong> (<code>cookies_2.php</code>) – lade die Seite danach mehrmals neu:</p>
+
+
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> 13_cookies/cookies_2.php</div>
+<pre><span class="kw">&lt;?php</span>
+<span class="cmt">// cookies_2.php</span>
+
+<span class="cmt">// Prüfen, ob ein Cookie existiert</span>
+<span class="cmt">// Auf den Wert im Cookie zugreifen</span>
+
+<span class="kw">if</span> (<span class="fn">isset</span>(<span class="var">$_COOKIE</span>[<span class="str">"username"</span>])) { <span class="cmt">// &lt;- ist das Cookie gesetzt</span>
+    <span class="fn">echo</span> <span class="var">$_COOKIE</span>[<span class="str">"username"</span>];
+}
+<span class="kw">else</span> {
+    <span class="fn">echo</span> <span class="str">"Kein Cookie username gefunden"</span>;
+}
+
+<span class="kw">?&gt;</span></pre>
+      </div>
+
+      <p><strong>Schritt 3 – wieder löschen</strong> (<code>cookies_3.php</code>):</p>
+
+
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> 13_cookies/cookies_3.php</div>
+<pre><span class="kw">&lt;?php</span>
+<span class="cmt">// cookies_3.php</span>
+
+<span class="cmt">// Cookie löschen</span>
+<span class="cmt">// mit setcookie, nur mit leerem Wert und Zeit in Vergangenheit</span>
+<span class="fn">setcookie</span>(<span class="str">"username"</span>, <span class="str">""</span>, <span class="fn">time</span>()-<span class="num">100</span>);
+
+<span class="fn">echo</span> <span class="str">"Cookie gelöscht"</span>;
+
+<span class="kw">?&gt;</span></pre>
+      </div>
+
+      <h3>🔍 Was du hier lernst</h3>
+      <ul>
+        <li><code>setcookie(NAME, WERT, time()+SEKUNDEN)</code> erzeugt ein Cookie – mit Name, Inhalt und <strong>Gültigkeit in Sekunden</strong></li>
+        <li>Hier gilt es nur <strong>20 Sekunden</strong> (<code>time()+20</code>) – danach löscht der Browser es von selbst</li>
+        <li>Auslesen wie bei Formularen über die Superglobale <code>$_COOKIE["username"]</code> – ob es existiert, prüfst du mit <code>isset()</code> (Lektion 09!)</li>
+        <li>Löschen geht wieder mit <code>setcookie</code>: <strong>leerer Wert + Zeit in der Vergangenheit</strong> (<code>time()-100</code>)</li>
+      </ul>
+
+      <div class="merke"><b>Merke dir:</b> Cookies laufen in <strong>zwei Richtungen</strong>: PHP schickt sie zum Browser, und der Browser schickt sie bei jedem weiteren Aufruf automatisch zurück. Genau wie <code>$_POST</code> und <code>$_GET</code> ist <code>$_COOKIE</code> eine <b>Superglobale</b> – nur eben mit Gedächtnis über mehrere Seitenbesuche hinweg.</div>
+
+      <div class="aufgabe"><b>✏️ Deine Aufgabe:</b> Führe <code>cookies_1.php</code> aus und sofort danach <code>cookies_2.php</code>. Warte dann 20 Sekunden und ruf <code>cookies_2.php</code> noch einmal auf – was steht jetzt da? Danach <code>cookies_3.php</code> und nochmal <code>cookies_2.php</code>.</div>
+    </div>
+  </section>
+
   <!-- ============ SPICKZETTEL ============ -->
   <h2 class="section-title">📋 PHP-Spickzettel</h2>
-  <p class="section-sub">Die wichtigsten Befehle aus den Lektionen 01–12 – zum Lernen und Nachschlagen.</p>
+  <p class="section-sub">Die wichtigsten Befehle aus den Lektionen 01–13 – zum Lernen und Nachschlagen.</p>
 
   <table class="cheat-table">
     <tr><th>Syntax</th><th>Bedeutung</th></tr>
@@ -922,6 +1004,10 @@ Essen:
     <tr><td><code>if ($_POST) / if ($_GET)</code></td><td>Kurzprüfung: wurde das Formular abgeschickt?</td></tr>
     <tr><td><code>&lt;form action="datei.php"&gt;</code></td><td>Formular an eine eigene Seite schicken (Lektion 12)</td></tr>
     <tr><td><code>&lt;input type="checkbox"&gt;</code></td><td>Angehackt: value wird geschickt – nicht angehackt: gar nichts!</td></tr>
+    <tr><td><code>setcookie("name", "wert", time()+60)</code></td><td>Cookie setzen: Name, Wert, Gültigkeit (Sekunden ab jetzt)</td></tr>
+    <tr><td><code>$_COOKIE["name"]</code></td><td>Cookie auslesen – Superglobale wie $_POST / $_GET</td></tr>
+    <tr><td><code>isset($_COOKIE["name"])</code></td><td>Prüfen, ob dieses Cookie existiert</td></tr>
+    <tr><td><code>setcookie("name", "", time()-100)</code></td><td>Cookie löschen: leerer Wert + Zeit in der Vergangenheit</td></tr>
   </table>
 
   <!-- ============ ÜBUNGSAUFGABEN ============ -->
@@ -1303,14 +1389,63 @@ Essen:
     </div>
   </section>
 
+  <!-- UE Besuchszähler (Cookies) -->
+  <section class="topic" id="ue_besuchszaehler">
+    <button class="topic-btn" onclick="toggleTopic(this)">
+      <span class="topic-num">UE</span>
+      UE: Besuchszähler mit Cookie
+      <span class="arrow">▼</span>
+    </button>
+    <div class="topic-body">
+      <p><strong>Übung (besuchszaehler.php):</strong> Die Website soll die Anzahl der Besuche eines Benutzers zählen. Öffne die Datei <code>besuchszaehler.php</code> und arbeite <strong>nur im PHP-Bereich ganz oben</strong> in der Datei.</p>
+
+      <h3>🔍 Schritt für Schritt laut Angabe</h3>
+      <ul>
+        <li><strong>Schritt 1:</strong> Grundgerüst öffnen – die Variable <code>$zaehler</code> enthält später die aktuelle Anzahl von Besuchen</li>
+        <li><strong>Schritt 2: $zaehler definieren.</strong> Zwei Fälle: Ist ein Cookie vorhanden, wird <code>$zaehler</code> auf den Wert des Cookies gesetzt. Ist keins da (erster Besuch), wird <code>$zaehler</code> auf <strong>1</strong> gesetzt</li>
+        <li><strong>Schritt 3: Cookie setzen.</strong> Nachdem <code>$zaehler</code> definiert wurde, wird das Cookie auf den <strong>um 1 erhöhten</strong> Wert gesetzt – für den nächsten Besuch</li>
+      </ul>
+
+      <div class="merke"><b>Merke dir:</b> Alle Zutaten stehen in <b>Lektion 13</b>: <code>isset($_COOKIE[...])</code> prüft, ob schon gezählt wurde – und <code>setcookie("besuche", $zaehler+1, time()+60*3)</code> speichert den nächsten Stand (hier: 3 Minuten gültig, <code>60*3</code> Sekunden). Musterbeispiel (nur Schulnetz): <code>webserver.ferrarischule.at/beispiele/UE_besuchszaehler</code></div>
+      <button class="solution-btn" onclick="toggleSolution(this)">💡 Lösung anzeigen</button>
+      <div class="solution">
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> besuchszaehler.php – das Beispiel aus dem Unterricht</div>
+<pre><span class="kw">&lt;?php</span>
+
+<span class="kw">if</span> (<span class="fn">isset</span>(<span class="var">$_COOKIE</span>[<span class="str">"besuche"</span>])) {
+    <span class="var">$zaehler</span> = <span class="var">$_COOKIE</span>[<span class="str">"besuche"</span>];
+}
+<span class="kw">else</span> {
+    <span class="var">$zaehler</span> = <span class="num">1</span>;
+}
+
+<span class="fn">setcookie</span>(<span class="str">"besuche"</span>, <span class="var">$zaehler</span>+<span class="num">1</span>, <span class="fn">time</span>()+<span class="num">60</span>*<span class="num">3</span>);
+
+<span class="kw">?&gt;</span><span class="html-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="html-tag">&lt;html lang="en"&gt;</span>
+<span class="html-tag">&lt;head&gt;</span>
+    <span class="html-tag">&lt;meta charset="UTF-8"&gt;</span>
+    <span class="html-tag">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span>
+    <span class="html-tag">&lt;title&gt;</span>Besuchszähler mit Cookie<span class="html-tag">&lt;/title&gt;</span>
+<span class="html-tag">&lt;/head&gt;</span>
+<span class="html-tag">&lt;body&gt;</span>
+    <span class="html-tag">&lt;h1&gt;</span>Willkommen<span class="html-tag">&lt;/h1&gt;</span>
+    <span class="html-tag">&lt;p&gt;</span>Du besuchst diese Seite zum <span class="kw">&lt;?php</span> <span class="fn">echo</span> <span class="var">$zaehler</span>;<span class="kw">?&gt;</span>. Mal<span class="html-tag">&lt;/p&gt;</span>
+<span class="html-tag">&lt;/body&gt;</span>
+<span class="html-tag">&lt;/html&gt;</span></pre>
+      </div></div>
+    </div>
+  </section>
+
   <!-- ============ QUIZ ============ -->
   <h2 class="section-title">🧠 Quiz: Bist du bereit?</h2>
-  <p class="section-sub">20 Fragen zu den Lektionen 01–12. Beim Start kannst du wählen: alle Fragen – oder nur die neuen (passend zu den 🆕-markierten Themen). Überlege gut, du kannst jede Frage nur einmal beantworten!</p>
+  <p class="section-sub">24 Fragen zu den Lektionen 01–13. Beim Start kannst du wählen: alle Fragen – oder nur die neuen (passend zu den 🆕-markierten Themen). Überlege gut, du kannst jede Frage nur einmal beantworten!</p>
 
   <div class="quiz-card" id="quiz">
     <div class="quiz-progress"><div class="bar" id="quizBar"></div></div>
     <div class="quiz-meta">
-      <span id="quizCount">Frage 1 von 20</span>
+      <span id="quizCount">Frage 1 von 24</span>
       <span>Punkte: <b id="quizScore">0</b></span>
     </div>
 
@@ -1336,7 +1471,7 @@ Essen:
     <div class="quiz-result" id="quizResult">
       <div class="emoji" id="resultEmoji">🎉</div>
       <h3 id="resultTitle">Quiz geschafft!</h3>
-      <div class="score" id="resultScore">0 / 20</div>
+      <div class="score" id="resultScore">0 / 24</div>
       <p id="resultText"></p>
       <button class="quiz-restart" onclick="restartQuiz()">🔄 Nochmal versuchen</button>
     </div>
@@ -1507,6 +1642,35 @@ const questions = [
     correct: 3,
     explain: "Existiert $_POST[\"konto\"], wurde die Checkbox angehackt – der Vergleich mit dem value ist die saubere Art, das zu erkennen (siehe auch Spickzettel)."
   }
+  ,
+  {
+    q: "Was bedeuten die drei Parameter in setcookie(\"username\", \"grinch3000\", time()+20) aus 13_cookies/cookies_1.php?",
+    neu: true,
+    answers: ["Name des Cookies, Wert (Inhalt), G\u00fcltigkeit in Sekunden ab jetzt", "Name, Passwort, Serveradresse", "Benutzername, Alter, Loginzeit", "Datenbank, Tabelle, Feld"],
+    correct: 0,
+    explain: "setcookie(NAME, WERT, G\u00fcltigkeit): \"grinch3000\" wird im Cookie username gespeichert und existiert 20 Sekunden \u2013 danach l\u00f6scht der Browser es von selbst."
+  },
+  {
+    q: "Was passiert in cookies_2.php, wenn das Cookie username (noch) nicht existiert?",
+    neu: true,
+    answers: ["Eine PHP-Fehlermeldung", "Der Browser l\u00e4dt die Seite neu", "Der else-Zweig l\u00e4uft: \"Kein Cookie username gefunden\"", "Nichts – die Seite bleibt leer"],
+    correct: 2,
+    explain: "isset($_COOKIE[\"username\"]) ist falsch \u2192 else: freundliche Meldung statt Warnung \u2013 dasselbe Prinzip wie beim Formular-Check in Lektion 09."
+  },
+  {
+    q: "Wie l\u00f6scht cookies_3.php das Cookie username?",
+    neu: true,
+    answers: ["deletecookie(\"username\")", "setcookie(\"username\", \"\", time()-100) – leerer Wert plus Zeit in der Vergangenheit", "setcookie(\"username\", \"\", time()+100)", "Gar nicht – Cookies kann man nur im Browser l\u00f6schen"],
+    correct: 1,
+    explain: "L\u00f6schen geht wieder mit setcookie: leerer Wert UND ein Ablaufdatum, das bereits vorbei ist (time()-100) \u2013 der Browser verwirft das Cookie dann sofort."
+  },
+  {
+    q: "Was macht if (isset($_COOKIE[\"besuche\"])) im Besuchsz\u00e4hler?",
+    neu: true,
+    answers: ["Erzeugt immer ein neues Cookie mit dem Wert 1", "L\u00f6scht das Cookie nach jedem Besuch", "Pr\u00fcft, ob der Browser Cookies erlaubt", "Pr\u00fcft, ob schon gez\u00e4hlt wurde \u2013 dann \u00fcbernimmt es den Cookie-Wert, sonst startet es bei 1"],
+    correct: 3,
+    explain: "Schon mal da? $zaehler = $_COOKIE[\"besuche\"]. Erster Besuch? isset ist falsch \u2192 $zaehler = 1. Danach speichert setcookie(\"besuche\", $zaehler+1, time()+60*3) den n\u00e4chsten Stand."
+  }
 ];
 
 /* ================================================================
@@ -1518,9 +1682,9 @@ const questions = [
    Kapitel einmal aufgemacht wurde (localStorage, siehe toggleTopic).
    Neue Quiz-Fragen markierst du mit  neu: true  – sie erscheinen
    dann im Modus "Nur die neuen Fragen".
-   Aktuell neu: Lektion 12 ('thema12') und UE_06 ('ue6').
+   Aktuell neu: Lektion 13 Cookies ('thema13') und die UE Besuchszähler ('ue_besuchszaehler') – dazu noch Lektion 12 ('thema12') und UE_06 ('ue6').
    ================================================================ */
-const NEUE_THEMEN = ['thema12', 'ue6'];
+const NEUE_THEMEN = ['thema13', 'ue_besuchszaehler', 'thema12', 'ue6'];
 
 let quizPool = questions;
 let current = 0;
@@ -1603,7 +1767,7 @@ function showResult() {
   document.getElementById('resultScore').textContent = score + ' / ' + quizPool.length;
   const ratio = score / quizPool.length;
   let emoji, title, text;
-  if (ratio === 1) { emoji = '🏆'; title = 'Perfekt!'; text = 'Du kennst die Lektionen 01–12 in und auswendig. Bereit für das nächste Projekt!'; }
+  if (ratio === 1) { emoji = '🏆'; title = 'Perfekt!'; text = 'Du kennst die Lektionen 01–13 in und auswendig. Bereit für das nächste Projekt!'; }
   else if (ratio >= 0.7) { emoji = '🎉'; title = 'Super gemacht!'; text = 'Du hast die Grundlagen drauf. Schau dir noch einmal die Themen an, bei denen du unsicher warst.'; }
   else if (ratio >= 0.4) { emoji = '💪'; title = 'Guter Anfang!'; text = 'Wiederhole die Themen und versuche es noch einmal – Übung macht den Meister.'; }
   else { emoji = '📚'; title = 'Nochmal üben!'; text = 'Klappe die Themen oben noch einmal auf und arbeite die Code-Beispiele selbst nach. Dann klappt es beim nächsten Mal!'; }
